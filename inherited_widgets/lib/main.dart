@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inherited_widgets/screen/data_provider.dart';
 import 'package:inherited_widgets/screen/home_screen.dart';
 
 void main(){
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      home: DataProvider(child: HomeScreen()),
     );
   }
 }
