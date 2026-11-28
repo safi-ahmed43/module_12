@@ -23,7 +23,6 @@ class HomeScreen extends StatelessWidget {
                 value: bulbProvider.isSwitched,
                 onChanged: bulbProvider.switchBulb)
           ],
-
         ),
       ),
     );
