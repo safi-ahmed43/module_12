@@ -1,4 +1,5 @@
 import 'package:bulb_state/providers/bulb_provider.dart';
+import 'package:bulb_state/providers/counter_provider.dart';
 import 'package:bulb_state/screen/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -12,8 +13,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<BulbProvider>(
-      create: (context) => BulbProvider(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => BulbProvider()),
+        ChangeNotifierProvider(create: (context) => CounterProvider())
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         home: HomeScreen(),
