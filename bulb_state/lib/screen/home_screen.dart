@@ -1,17 +1,12 @@
-import 'package:flutter/cupertino.dart';
+import 'package:bulb_state/providers/bulb_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  bool isSwitched = false;
   @override
   Widget build(BuildContext context) {
+    final bulbProvider = context.watch<BulbProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Bulb On - Off'),
@@ -23,14 +18,10 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           mainAxisAlignment: .center,
           children: [
-            Icon(Icons.lightbulb,size: 200,color: isSwitched ? Colors.amber: Colors.grey),
+            Icon(Icons.lightbulb,size: 200,color: bulbProvider.isSwitched ? Colors.amber: Colors.grey),
             Switch(
-                value: isSwitched,
-                onChanged: (newValue){
-                  setState(() {
-                    isSwitched = newValue;
-                  });
-                })
+                value: bulbProvider.isSwitched,
+                onChanged: bulbProvider.switchBulb)
           ],
 
         ),
