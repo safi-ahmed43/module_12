@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:shoping_cart_app/providers/home_provider.dart';
 
 class SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
@@ -28,6 +30,9 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
           ],
         ),
         child: TextField(
+          onChanged: (value) {
+            context.read<HomeProvider>().updateSearch(value);
+          },
           decoration: InputDecoration(
             hintText: 'Search products...',
             prefixIcon: Icon(Icons.search),
